@@ -1,0 +1,2 @@
+MUC_OBZ,Time,Celsius(°C),Humidity(%rh),Dew Point(°C),Serial Number
+1,2026-04-28 10:17:14,22.5,38.0,7.5,065069488

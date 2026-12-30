@@ -1,13 +1,11 @@
 
-# library(dplyr)
-
-# df %>% group_by() %>% dplyr::summarise(mean_t_day=mean(COLUMN), min= min(COLUMN))
+library(dplyr)
 
 # 1. Find the TXT files.
-files <- list.files("data/raw", pattern = "\\.txt$",
+files <- list.files("data/raw/easydata", pattern = "\\.txt$",
                     full.names = TRUE, recursive = TRUE,
                     ignore.case = TRUE)
-if (length(files) == 0) stop("No TXT files found in data/raw")
+if (length(files) == 0) stop("No TXT files found in data/raw/easydata")
 
 # 2. Read one file and give its columns consistent names.
 read_one <- function(file) {
@@ -29,6 +27,14 @@ read_one <- function(file) {
   garden <- paste(parts[1:2], collapse = "_")
 
   city <- if (parts[1] == "MUC") "Munich" else if (parts[1] == "BER") "Berlin" else NA_character_
+
+  # Comments and Serial Number might not appear in every file.
+  comments <- if ("Comments" %in% names(x)) x[["Comments"]] else rep(NA_character_, nrow(x))
+  serial <- if ("Serial Number" %in% names(x)) x[["Serial Number"]] else rep(NA_character_, nrow(x))
+
+  # Fill missing serial numbers when the file contains only one known serial number.
+  known_serials <- unique(serial[!is.na(serial)])
+  if (length(known_serials) == 1) serial[is.na(serial)] <- known_serials[1]
 
   # Paste data together in right format
   data.frame(

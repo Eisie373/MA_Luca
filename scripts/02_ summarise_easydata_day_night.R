@@ -1,7 +1,7 @@
 # Summarise the merged easydata table by garden, date, and period.
 
 # 1. Load packages and set options.
-# install.packages(c("dplyr", "suncalc"))
+install.packages(c("dplyr", "suncalc"))
 library(dplyr)
 
 if (packageVersion("dplyr") < "1.1.1") {

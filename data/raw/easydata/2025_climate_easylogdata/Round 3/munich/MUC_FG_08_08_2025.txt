@@ -1,0 +1,2 @@
+FG_MUC,Time,Celsius(°C),Humidity(%rh),Dew Point(°C),Serial Number
+1,2025-06-10 10:17:50,26.0,44.0,12.8,065048569

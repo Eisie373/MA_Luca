@@ -1,0 +1,2 @@
+BER_KF,Time,Celsius(°C),Humidity(%rh),Dew Point(°C),Serial Number
+1,2026-04-21 11:20:35,18.5,39.5,4.5,065069778

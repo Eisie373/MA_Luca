@@ -1,0 +1,2 @@
+BER_GDB,Time,Celsius(°C),Humidity(%rh),Dew Point(°C),Serial Number
+1,2024-04-25 11:52:54,11.5,65.0,5.2,065069334

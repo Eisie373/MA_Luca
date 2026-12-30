@@ -1,9 +1,12 @@
 # Clean HOBO data, summarise day night, and match with EasyData
 
-# 1. Check the input table.
-if (!exists("hobo", inherits = TRUE) || !is.data.frame(hobo)) {
-  stop("Load the original HOBO CSV as a table named hobo first.")
+# 1. Read and check the input table.
+hobo_files <- list.files("data/raw/hobo", pattern = "\\.csv$",
+                         full.names = TRUE, ignore.case = TRUE)
+if (length(hobo_files) != 1L) {
+  stop("Expected one HOBO CSV in data/raw/hobo. Found ", length(hobo_files), ".")
 }
+hobo <- read.csv(hobo_files[[1]], check.names = FALSE)
 
 stat_columns <- c("Mean", "SD", "Median", "MAD", "IQR", "Min", "Max", "Range")
 required_columns <- c(

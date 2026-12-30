@@ -1,0 +1,2 @@
+BER_SCH,Time,Celsius(°C),Humidity(%rh),Dew Point(°C),Serial Number
+1,2024-06-12 11:04:54,20.5,52.5,10.5,065069546

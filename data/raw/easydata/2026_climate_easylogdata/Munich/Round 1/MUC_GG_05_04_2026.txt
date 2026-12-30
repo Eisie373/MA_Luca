@@ -1,0 +1,2 @@
+MUC_GG,Time,Celsius(°C),Humidity(%rh),Dew Point(°C),Serial Number
+1,2025-10-01 14:45:45,14.5,51.0,4.5,065069781

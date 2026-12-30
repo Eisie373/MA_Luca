@@ -1,4 +1,4 @@
-# Combine the two Munich DWD temperature files into one time series.
+# Combine the DWD temperature files into one time series per city.
 
 # 1. Load packages.
 # install.packages(c("readr", "dplyr"))
@@ -19,20 +19,29 @@ read_dwd <- function(path) {
   )
 }
 
-# 3. Select and read the two files.
-message("Select the Munich DWD file for 2020–2025.")
-older <- read_dwd(file.choose())
+# 3. Read the files and combine the two periods for one city.
+combine_dwd_periods <- function(older_path, newer_path) {
+  older <- read_dwd(older_path)
+  newer <- read_dwd(newer_path)
 
-message("Select the Munich DWD file for 2025–2026.")
-newer <- read_dwd(file.choose())
+  # For each station and timestamp, prefer the older row when it has a temperature.
+  # A newer row with a temperature takes precedence if the older value is missing.
+  bind_rows(older, newer) |>
+    arrange(is.na(TT_10)) |>
+    distinct(STATIONS_ID, MESS_DATUM, .keep_all = TRUE) |>
+    arrange(STATIONS_ID, MESS_DATUM)
+}
 
-# 4. Combine the rows, resolve overlaps, and sort.
-# For each station and timestamp, prefer the older row when it has a temperature.
-# A newer row with a temperature takes precedence if the older value is missing.
-munich_dwd <- bind_rows(older, newer) |>
-  arrange(is.na(TT_10)) |>
-  distinct(STATIONS_ID, MESS_DATUM, .keep_all = TRUE) |>
-  arrange(STATIONS_ID, MESS_DATUM)
+# 4. Load the Munich and Berlin tables used by the hot-day scripts.
+munich_dwd <- combine_dwd_periods(
+  "data/raw/DWD/DWD_MUC_2020-2025.txt",
+  "data/raw/DWD/DWD_MUC_2025-2026.txt"
+)
+DWD_Munich <- munich_dwd
+DWD_Berlin <- combine_dwd_periods(
+  "data/raw/DWD/DWD_BER_2020-2025.txt",
+  "data/raw/DWD/DWD_BER_2025-2026.txt"
+)
 
 # 5. Save the merged table and check the station IDs.
 write_delim(
